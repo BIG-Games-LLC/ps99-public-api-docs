@@ -151,6 +151,11 @@ pulls a fresh snapshot inline before responding, spending a slot from the same s
 daily quota. Nobody has to press anything — a public profile that people actually look at
 stays no more than a cooldown (plus CDN cache time) behind the live game.
 
+**Offline players:** when the player has been offline since the snapshot was taken, their save
+has not changed, so the API keeps serving that snapshot for up to **2 hours** before it pulls
+again. No quota is spent. The per-view `fetchedAt` can therefore be older than the cooldown.
+The normal cooldown applies again once the player is back online.
+
 Details worth knowing:
 
 - The responses stay anonymous: no `refresh` object, no `X-RateLimit-*` headers. Use the
